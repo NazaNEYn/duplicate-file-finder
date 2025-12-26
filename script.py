@@ -20,17 +20,15 @@ for current_folder, subfolders, files in os.walk(folder_path):
     for folder in subfolders[:]:
         if folder in folders_to_skip:
             subfolders.remove(folder)
-            # print(subfolder)
 
-            for file in files:
+    for file in files:
 
-                full_path = os.path.join(current_folder, file)
+        full_path = os.path.join(current_folder, file)
 
-                if file in files_dict:
-                    files_dict[file].append(full_path)
-                else:
-                    files_dict[file] = [full_path]
-            # print(files)
+        if file in files_dict:
+            files_dict[file].append(full_path)
+        else:
+            files_dict[file] = [full_path]
 
 duplicated_files = {}
 
@@ -43,6 +41,3 @@ for file_name, paths in files_dict.items():
         for path in paths:
             print(f"  - {path}")
         print()
-
-
-# F:\test
